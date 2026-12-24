@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>NM Enterprises — Our Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Hind:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14365e; --navy-2:#1d4e82; --navy-deep:#0b2240;
+    --orange:#c75100; --orange-2:#a84300; --orange-bright:#f58220; --orange-soft:#fdeadd;
+    --mist:#e9eff7;
+    --ink:#16233a; --muted:#5b6a7d; --line:#d9e2ee;
+    --bg:#f5f8fc; --card:#ffffff; --amber:#a84300; --amber-bg:#fdf0e2;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hind","Noto Sans Gurmukhi",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.55;
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  h1,h2,h3{font-family:"Archivo","Hind","Noto Sans Gurmukhi",sans-serif; line-height:1.15; margin:0}
+  p{margin:0}
+  button{font:inherit; cursor:pointer; min-height:44px}
+  a{color:var(--navy)}
+  .wrap{max-width:1060px; margin:0 auto; padding:0 18px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 62%,var(--navy-2) 100%);
+    color:#fff; padding:26px 0 34px; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; right:-90px; top:-90px; width:280px; height:280px;
+    border:44px solid rgba(245,130,32,.16); border-radius:50%;
+  }
+  .hero .wrap{position:relative; z-index:1}
+
+  /* language switch */
+  .lang-bar{
+    display:flex; flex-wrap:wrap; gap:6px; margin-bottom:22px;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25);
+    border-radius:999px; padding:5px; width:fit-content; max-width:100%;
+  }
+  .lang-bar button{
+    border:0; background:transparent; color:#d7e4f2; font-weight:700; font-size:15px;
+    padding:8px 16px; border-radius:999px; min-height:40px; line-height:1.2;
+    transition:background .15s ease,color .15s ease;
+  }
+  .lang-bar button:hover{color:#fff}
+  .lang-bar button.active{background:#fff; color:var(--navy-deep)}
+  .lang-bar button:focus-visible{outline:3px solid #ffb27a; outline-offset:2px}
+
+  .place{
+    display:inline-flex; align-items:center; gap:7px; font-weight:600; font-size:14px;
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25);
+    padding:5px 13px; border-radius:999px; letter-spacing:.02em;
+  }
+  .place svg{flex:none}
+  .hero h1{font-size:clamp(34px,8.5vw,56px); font-weight:800; letter-spacing:-.01em; margin-top:16px}
+  .hero .tagline{font-size:clamp(18px,4.6vw,23px); font-weight:500; color:#d7e4f2; margin-top:10px; max-width:640px; line-height:1.45}
+  .hero .tagline strong{color:#ffb27a}
+  .trust{display:flex; flex-wrap:wrap; gap:9px; margin-top:22px}
+  .trust span{
+    display:inline-flex; align-items:center; gap:7px; background:#fff; color:var(--navy-deep);
+    font-weight:700; font-size:14.5px; padding:7px 14px; border-radius:999px;
+  }
+  .trust svg{flex:none}
+
+  /* ---------- Section head ---------- */
+  .section-head{margin:36px 0 18px}
+  .section-head h2{font-size:clamp(25px,6vw,34px); font-weight:800}
+  .section-head p{color:var(--muted); margin-top:5px; font-size:16.5px}
+
+  /* ---------- Cards ---------- */
+  .cards{display:grid; grid-template-columns:1fr; gap:20px}
+  @media(min-width:820px){ .cards{grid-template-columns:1fr 1fr} .card.wide{grid-column:1/-1} }
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px 22px 22px; display:flex; flex-direction:column;
+    box-shadow:0 2px 14px rgba(11,34,64,.06);
+  }
+  .card-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+  .num{
+    font-family:"Archivo",sans-serif; font-weight:800; font-size:14px; color:var(--orange-2);
+    background:var(--orange-soft); border-radius:9px; padding:4px 10px; letter-spacing:.06em;
+  }
+  .for-whom{font-size:14px; font-weight:600; color:var(--muted); text-align:right}
+  .card h3{font-size:clamp(23px,5.6vw,28px); font-weight:800; margin-top:14px}
+  .card .sub{color:var(--muted); margin-top:6px; font-size:16px}
+
+  .mock{
+    margin-top:18px; background:var(--mist); border:1px solid var(--line);
+    border-radius:16px; padding:14px; display:grid; gap:8px;
+  }
+  .mock-row{
+    background:#fff; border-radius:11px; padding:9px 13px; display:flex;
+    align-items:center; justify-content:space-between; gap:10px; font-size:14.5px; font-weight:500;
+  }
+  .mock-row .who{display:flex; align-items:center; gap:9px; min-width:0}
+  .avatar{
+    width:28px; height:28px; border-radius:50%; flex:none; display:grid; place-items:center;
+    background:var(--navy); color:#fff; font-size:12px; font-weight:700; font-family:"Archivo",sans-serif;
+  }
+  .avatar.soft{background:#c9d8ea; color:var(--navy-deep)}
+  .pill{flex:none; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px}
+  .pill.due{background:var(--amber-bg); color:var(--amber)}
+  .pill.ok{background:var(--mist); color:var(--navy)}
+  .pill.qr{background:var(--orange); color:#fff}
+  .mock-cap{font-size:13px; color:var(--muted); font-weight:600; padding:2px 2px 0}
+
+  ul.features{list-style:none; margin:18px 0 0; padding:0; display:grid; gap:11px}
+  ul.features li{display:flex; gap:11px; align-items:flex-start; font-size:16px}
+  ul.features svg{flex:none; margin-top:3px}
+  ul.features b{font-weight:700}
+  .note{
+    margin-top:16px; background:var(--amber-bg); border-radius:12px; padding:11px 14px;
+    font-size:14.5px; color:#7a3d00; line-height:1.5;
+  }
+  .card .spacer{flex:1}
+  .btn-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px}
+  .btn-row.single{grid-template-columns:1fr}
+  .demo-btn{
+    width:100%; border:0; border-radius:14px; padding:14px 14px;
+    background:var(--orange); color:#fff; font-weight:700; font-size:16.5px;
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    text-decoration:none; min-height:52px; text-align:center;
+    transition:background .15s ease;
+  }
+  .demo-btn:hover,.demo-btn:focus-visible{background:var(--orange-2); color:#fff}
+  .demo-btn:focus-visible{outline:3px solid #ffb27a; outline-offset:2px}
+  .demo-btn.secondary{
+    background:#fff; color:var(--navy); border:2px solid var(--navy);
+  }
+  .demo-btn.secondary:hover,.demo-btn.secondary:focus-visible{background:var(--mist); color:var(--navy-deep)}
+
+  /* upcoming card */
+  .card.soon{background:linear-gradient(150deg,#ffffff, var(--mist)); border-style:dashed; border-color:#b9cbdf}
+  .soon-badge{
+    display:inline-flex; align-items:center; gap:7px; background:var(--navy-deep); color:#fff;
+    font-weight:700; font-size:13.5px; padding:5px 13px; border-radius:999px;
+  }
+  .chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+  .chip{
+    display:inline-flex; align-items:center; gap:9px; background:#fff; border:1px solid var(--line);
+    border-radius:999px; padding:9px 17px 9px 13px; font-weight:600; font-size:16px;
+  }
+  .chip svg{flex:none}
+
+  /* ---------- Disclaimer ---------- */
+  .disclaimer{
+    margin:34px 0 0; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:24px 22px;
+  }
+  .disclaimer h2{font-size:19px; font-weight:800; color:var(--navy-deep)}
+  .disclaimer ul{margin:12px 0 0; padding-left:20px; display:grid; gap:8px; color:var(--muted); font-size:15px; line-height:1.55}
+
+  /* ---------- Bottom CTA ---------- */
+  .cta{
+    margin:34px 0 8px; background:var(--navy-deep); color:#fff; border-radius:var(--radius);
+    padding:30px 24px; text-align:center;
+  }
+  .cta h2{font-size:clamp(24px,6vw,32px); font-weight:800}
+  .cta p{color:#c9d8ea; margin-top:8px; font-size:16.5px}
+  .cta .handle{
+    display:inline-flex; align-items:center; gap:10px; margin-top:20px; background:#fff;
+    color:var(--navy-deep); font-weight:800; font-size:17px; text-decoration:none;
+    padding:13px 24px; border-radius:14px; min-height:50px;
+  }
+  .cta .handle:hover{background:var(--mist)}
+  footer{padding:22px 0 6px; text-align:center; color:var(--muted); font-size:14.5px; line-height:1.7}
+  footer b{color:var(--ink)}
+
+  .sticky-bar{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .sticky-bar a{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    background:var(--orange); color:#fff; text-decoration:none; font-weight:700; font-size:16.5px;
+    border-radius:13px; padding:13px; min-height:50px; max-width:1060px; margin:0 auto;
+  }
+  @media(min-width:820px){ .sticky-bar{display:none} body{padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))} }
+  @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="lang-bar" aria-label="Language">
+      <button type="button" data-lang="en" class="active" aria-pressed="true">English</button>
+      <button type="button" data-lang="hi" aria-pressed="false">हिंदी</button>
+      <button type="button" data-lang="hinglish" aria-pressed="false">Hinglish</button>
+      <button type="button" data-lang="pa" aria-pressed="false">ਪੰਜਾਬੀ</button>
+    </nav>
+    <span class="place">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span data-i18n="place">Rajpura, Punjab</span>
+    </span>
+    <h1>NM Enterprises</h1>
+    <p class="tagline" data-i18n-html="tagline">We build <strong>affordable semi-automatic systems</strong> for local businesses — so daily accounts, reminders and follow-ups no longer depend on you remembering everything.</p>
+    <div class="trust">
+      <span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c75100" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span data-i18n="gst">GST Registered</span>
+      </span>
+      <span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c75100" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span data-i18n="msme">MSME Registered</span>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="section-head">
+    <h2 data-i18n="work_h">Our Work</h2>
+    <p data-i18n-html="work_p">Take a look at the systems we have already built. Tap <b>View Demo</b> to see, step by step, exactly what each system does. Prices are shown inside the same demo — there is no separate link.</p>
+  </div>
+
+  <div class="cards">
+
+    <!-- Gym -->
+    <article class="card">
+      <div class="card-top">
+        <span class="num">01</span>
+        <span class="for-whom" data-i18n="for_gym">For gym owners</span>
+      </div>
+      <h3 data-i18n="gym_h">Gym System</h3>
+      <p class="sub" data-i18n="gym_sub">Fees, expiry and attendance — handled. The owner only checks the list; the system does the rest.</p>
+
+      <div class="mock" aria-hidden="true">
+        <div class="mock-cap" data-i18n="gym_mock_cap">This morning's pending fees</div>
+        <div class="mock-row"><span class="who"><span class="avatar">RS</span>Rahul S.</span><span class="pill due" data-i18n="pill_fees">Fees pending</span></div>
+        <div class="mock-row"><span class="who"><span class="avatar soft">PK</span>Priya K.</span><span class="pill due" data-i18n="pill_expires">Expires in 2 days</span></div>
+        <div class="mock-row"><span class="who"><span class="avatar soft">AM</span>Aman M.</span><span class="pill ok" data-i18n="pill_att">Attendance ✓</span></div>
+      </div>
+
+      <ul class="features">
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c75100" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n-html="gf1"><b>Membership expiry reminders</b> — members are reminded before their membership ends</span></li>
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c75100" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n-html="gf2"><b>Pending fees list every morning</b> — see exactly whose fees are outstanding, in one clear list</span></li>
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c75100" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n-html="gf3"><b>QR scan attendance</b> — members scan the QR code and enter only their number to mark attendance</span></li>
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c75100" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n-html="gf4"><b>Streaks, leaderboard and goal approval</b> — members stay regular, and healthy competition builds</span></li>
+      </ul>
+
+      <div class="spacer"></div>
+      <div class="btn-row single">
+        <a class="demo-btn" href="https://nmenterprises-rajpura.github.io/nm-gym-demo/">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <span data-i18n="view_demo">View Demo</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- Furniture manufacturer -->
+    <article class="card">
+      <div class="card-top">
+        <span class="num">02</span>
+        <span class="for-whom" data-i18n="for_furn">For furniture manufacturers</span>
+      </div>
+      <h3 data-i18n="furn_h">Furniture Manufacturer System</h3>
+      <p class="sub" data-i18n="furn_sub">Factory accounts move from the register to your phone. Bills, orders, payments and worker records — all in one place.</p>
+
+      <div class="mock" aria-hidden="true">
+        <div class="mock-cap" data-i18n="furn_mock_cap">Today's accounts</div>
+        <div class="mock-row"><span class="who"><span class="avatar">B</span><span data-i18n="furn_row1">Bill photo to accounts</span></span><span class="pill ok" data-i18n="pill_saved">Saved ✓</span></div>
+        <div class="mock-row"><span class="who"><span class="avatar soft">O</span><span data-i18n="furn_row2">New order — 12 steel wardrobes</span></span><span class="pill qr" data-i18n="pill_rate">Rate locked</span></div>
+        <div class="mock-row"><span class="who"><span class="avatar soft">₹</span><span data-i18n="furn_row3">Payment reminder</span></span><span class="pill due" data-i18n="pill_awaiting">Awaiting approval</span></div>
+      </div>
+
+      <ul class="features">
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c75100" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n-html="ff1"><b>Accounts from bill photos</b> — photograph a bill and the entry is recorded in the system</span></li>
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c75100" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n-html="ff2"><b>Order and payment reminders</b> — a reminder is sent only after the owner approves it</span></li>
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c75100" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n-html="ff3"><b>Rate-locked quotations</b> — the quoted rate stays locked, so there are no disputes later</span></li>
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c75100" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n-html="ff4"><b>Worker accounts</b> — days worked and amount payable for every worker, in a clear record</span></li>
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c75100" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n-html="ff5"><b>Tender alerts</b> — we find tenders relevant to your work and notify you</span></li>
+      </ul>
+      <p class="note" data-i18n="tender_note">Bidding must be done by you — we only find and share tender opportunities, and winning a tender is not guaranteed.</p>
+
+      <div class="spacer"></div>
+      <div class="btn-row single">
+        <a class="demo-btn" href="https://nmenterprises-rajpura.github.io/nm-manufacturer-demo/">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <span data-i18n="view_demo">View Demo</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- Upcoming -->
+    <article class="card wide soon">
+      <div class="card-top">
+        <span class="num">03</span>
+        <span class="soon-badge" data-i18n="soon">Coming Soon</span>
+      </div>
+      <h3 data-i18n="next_h">What's Next</h3>
+      <p class="sub" data-i18n="next_sub">We are now building systems for these businesses too. Each one will appear in this catalogue with a demo as soon as it is ready.</p>
+      <div class="chips">
+        <span class="chip">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#14365e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M7 2v2M11 2v2"/></svg>
+          <span data-i18n="chip_cafe">Café</span>
+        </span>
+        <span class="chip">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#14365e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 19M8.1 16.1 20 5"/></svg>
+          <span data-i18n="chip_salon">Salon</span>
+        </span>
+        <span class="chip">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#14365e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+          <span data-i18n="chip_coaching">Coaching</span>
+        </span>
+      </div>
+      <p class="sub" style="margin-top:16px" data-i18n="next_cta">Is your business one of these, or something else? Send us a DM — we will build yours first.</p>
+    </article>
+  </div>
+
+  <section class="disclaimer">
+    <h2 data-i18n="disclaimer_h">Disclaimer</h2>
+    <ul>
+      <li data-i18n="disc1">We provide a semi-automatic system service. We are not a Chartered Accountant (CA) or legal advisor.</li>
+      <li data-i18n="disc2">GST filing is the responsibility of the client's own CA.</li>
+      <li data-i18n="disc3">We find and share tender opportunities; bidding must be done by the client, and winning a tender is not guaranteed.</li>
+      <li data-i18n="disc4">The demos contain example data only.</li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2 data-i18n="cta_h">DM us for a demo</h2>
+    <p data-i18n="cta_p">Send us your business name and we will walk you through the full demo.</p>
+    <a class="handle" href="https://www.instagram.com/nm.enterprises.rajpura/" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2240" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#0b2240" stroke="none"/></svg>
+      @nm.enterprises.rajpura
+    </a>
+  </section>
+
+  <footer data-i18n-html="footer">
+    <b>NM Enterprises</b> · Rajpura, Punjab<br>
+    GST Registered · MSME Registered
+  </footer>
+</main>
+
+<div class="sticky-bar">
+  <a href="https://www.instagram.com/nm.enterprises.rajpura/" target="_blank" rel="noopener">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg>
+    <span data-i18n="sticky">DM us for a demo</span>
+  </a>
+</div>
+
+<script>
+(function(){
+  var I18N = {
+    en: {
+      _lang:'en', _title:'NM Enterprises — Our Work',
+      place:'Rajpura, Punjab',
+      tagline:'We build <strong>affordable semi-automatic systems</strong> for local businesses — so daily accounts, reminders and follow-ups no longer depend on you remembering everything.',
+      gst:'GST Registered', msme:'MSME Registered',
+      work_h:'Our Work',
+      work_p:'Take a look at the systems we have already built. Tap <b>View Demo</b> to see, step by step, exactly what each system does. Prices are shown inside the same demo — there is no separate link.',
+      for_gym:'For gym owners', gym_h:'Gym System',
+      gym_sub:'Fees, expiry and attendance — handled. The owner only checks the list; the system does the rest.',
+      gym_mock_cap:"This morning's pending fees", pill_fees:'Fees pending', pill_expires:'Expires in 2 days', pill_att:'Attendance ✓',
+      gf1:'<b>Membership expiry reminders</b> — members are reminded before their membership ends',
+      gf2:'<b>Pending fees list every morning</b> — see exactly whose fees are outstanding, in one clear list',
+      gf3:'<b>QR scan attendance</b> — members scan the QR code and enter only their number to mark attendance',
+      gf4:'<b>Streaks, leaderboard and goal approval</b> — members stay regular, and healthy competition builds',
+      view_demo:'View Demo',
+      for_furn:'For furniture manufacturers', furn_h:'Furniture Manufacturer System',
+      furn_sub:'Factory accounts move from the register to your phone. Bills, orders, payments and worker records — all in one place.',
+      furn_mock_cap:"Today's accounts", furn_row1:'Bill photo to accounts', pill_saved:'Saved ✓',
+      furn_row2:'New order — 12 steel wardrobes', pill_rate:'Rate locked',
+      furn_row3:'Payment reminder', pill_awaiting:'Awaiting approval',
+      ff1:'<b>Accounts from bill photos</b> — photograph a bill and the entry is recorded in the system',
+      ff2:'<b>Order and payment reminders</b> — a reminder is sent only after the owner approves it',
+      ff3:'<b>Rate-locked quotations</b> — the quoted rate stays locked, so there are no disputes later',
+      ff4:'<b>Worker accounts</b> — days worked and amount payable for every worker, in a clear record',
+      ff5:'<b>Tender alerts</b> — we find tenders relevant to your work and notify you',
+      tender_note:'Bidding must be done by you — we only find and share tender opportunities, and winning a tender is not guaranteed.',
+      soon:'Coming Soon', next_h:"What's Next",
+      next_sub:'We are now building systems for these businesses too. Each one will appear in this catalogue with a demo as soon as it is ready.',
+      chip_cafe:'Café', chip_salon:'Salon', chip_coaching:'Coaching',
+      next_cta:'Is your business one of these, or something else? Send us a DM — we will build yours first.',
+      cta_h:'DM us for a demo',
+      cta_p:'Send us your business name and we will walk you through the full demo.',
+      footer:'<b>NM Enterprises</b> · Rajpura, Punjab<br>GST Registered · MSME Registered',
+      disclaimer_h:'Disclaimer',
+      disc1:'We provide a semi-automatic system service. We are not a Chartered Accountant (CA) or legal advisor.',
+      disc2:"GST filing is the responsibility of the client's own CA.",
+      disc3:'We find and share tender opportunities; bidding must be done by the client, and winning a tender is not guaranteed.',
+      disc4:'The demos contain example data only.',
+      sticky:'DM us for a demo'
+    },
+    hi: {
+      _lang:'hi', _title:'NM Enterprises — हमारा काम',
+      place:'राजपुरा, पंजाब',
+      tagline:'हम स्थानीय व्यवसायों के लिए <strong>किफ़ायती सेमी-ऑटोमैटिक सिस्टम</strong> बनाते हैं — ताकि रोज़ के हिसाब, रिमाइंडर और फॉलो-अप आपकी याददाश्त पर निर्भर न रहें।',
+      gst:'GST पंजीकृत', msme:'MSME पंजीकृत',
+      work_h:'हमारा काम',
+      work_p:'हमारे बनाए सिस्टम देखिए। <b>डेमो देखें</b> पर टैप करके जानिए हर सिस्टम क्या करता है। कीमतें उसी डेमो में दिखाई जाएँगी — कोई अलग लिंक नहीं है।',
+      for_gym:'जिम मालिकों के लिए', gym_h:'जिम सिस्टम',
+      gym_sub:'फ़ीस, एक्सपायरी और हाज़िरी — सब संभाला हुआ। मालिक सिर्फ़ लिस्ट देखता है; बाकी काम सिस्टम करता है।',
+      gym_mock_cap:'आज सुबह की बकाया फ़ीस', pill_fees:'फ़ीस बकाया', pill_expires:'2 दिन में ख़त्म', pill_att:'हाज़िरी ✓',
+      gf1:'<b>मेंबरशिप एक्सपायरी रिमाइंडर</b> — मेंबरशिप ख़त्म होने से पहले मेंबर को याद दिलाया जाता है',
+      gf2:'<b>हर सुबह बकाया फ़ीस की लिस्ट</b> — किसकी फ़ीस बाकी है, एक साफ़ लिस्ट में देखें',
+      gf3:'<b>QR स्कैन हाज़िरी</b> — मेंबर QR कोड स्कैन करके सिर्फ़ अपना नंबर डालता है और हाज़िरी लग जाती है',
+      gf4:'<b>स्ट्रीक, लीडरबोर्ड और गोल अप्रूवल</b> — मेंबर नियमित रहते हैं और स्वस्थ प्रतिस्पर्धा बनती है',
+      view_demo:'डेमो देखें',
+      for_furn:'फ़र्नीचर निर्माताओं के लिए', furn_h:'फ़र्नीचर निर्माता सिस्टम',
+      furn_sub:'फ़ैक्टरी का हिसाब रजिस्टर से आपके फ़ोन पर। बिल, ऑर्डर, पेमेंट और मज़दूरों का रिकॉर्ड — सब एक जगह।',
+      furn_mock_cap:'आज का हिसाब', furn_row1:'बिल की फ़ोटो से हिसाब', pill_saved:'सेव हो गया ✓',
+      furn_row2:'नया ऑर्डर — 12 स्टील अलमारी', pill_rate:'रेट लॉक',
+      furn_row3:'पेमेंट रिमाइंडर', pill_awaiting:'अप्रूवल बाकी',
+      ff1:'<b>बिल की फ़ोटो से हिसाब</b> — बिल की फ़ोटो लो और एंट्री सिस्टम में दर्ज हो जाती है',
+      ff2:'<b>ऑर्डर और पेमेंट रिमाइंडर</b> — रिमाइंडर तभी भेजा जाता है जब मालिक अप्रूव करे',
+      ff3:'<b>रेट-लॉक कोटेशन</b> — कोट किया रेट लॉक रहता है, बाद में कोई विवाद नहीं',
+      ff4:'<b>मज़दूरों का हिसाब</b> — हर मज़दूर के दिन और देय राशि का साफ़ रिकॉर्ड',
+      ff5:'<b>टेंडर अलर्ट</b> — आपके काम से जुड़े टेंडर हम ढूँढकर आपको बताते हैं',
+      tender_note:'बोली आपको ही लगानी होगी — हम सिर्फ़ टेंडर के मौके ढूँढकर बताते हैं, और टेंडर जीतने की गारंटी नहीं है।',
+      soon:'जल्द आ रहा है', next_h:'आगे क्या है',
+      next_sub:'हम अब इन व्यवसायों के लिए भी सिस्टम बना रहे हैं। तैयार होते ही हर सिस्टम डेमो के साथ इस कैटलॉग में आएगा।',
+      chip_cafe:'कैफ़े', chip_salon:'सैलून', chip_coaching:'कोचिंग',
+      next_cta:'आपका व्यवसाय इनमें से है या कुछ और? हमें DM करें — आपका सिस्टम पहले बनाएँगे।',
+      cta_h:'डेमो के लिए DM करें',
+      cta_p:'अपने व्यवसाय का नाम भेजें, हम आपको पूरा डेमो समझाएँगे।',
+      footer:'<b>NM Enterprises</b> · राजपुरा, पंजाब<br>GST पंजीकृत · MSME पंजीकृत',
+      disclaimer_h:'अस्वीकरण (Disclaimer)',
+      disc1:'हम सेमी-ऑटोमैटिक सिस्टम सेवा देते हैं। हम चार्टर्ड अकाउंटेंट (CA) या कानूनी सलाहकार नहीं हैं।',
+      disc2:'GST फ़ाइलिंग क्लाइंट के अपने CA की ज़िम्मेदारी है।',
+      disc3:'हम टेंडर के मौके ढूँढकर बताते हैं; बोली क्लाइंट को खुद लगानी होगी, और टेंडर जीतने की गारंटी नहीं है।',
+      disc4:'डेमो में केवल उदाहरण डेटा है।',
+      sticky:'डेमो के लिए DM करें'
+    },
+    hinglish: {
+      _lang:'hi-Latn', _title:'NM Enterprises — Hamara Kaam',
+      place:'Rajpura, Punjab',
+      tagline:'Hum local businesses ke liye <strong>affordable semi-automatic systems</strong> banate hain — taaki roz ke hisaab, reminders aur follow-ups aapke yaad rakhne par depend na karein.',
+      gst:'GST Registered', msme:'MSME Registered',
+      work_h:'Hamara Kaam',
+      work_p:'Hamare banaye systems dekho. <b>Demo Dekho</b> par tap karke jaano har system kya karta hai. Prices usi demo me dikhenge — koi alag link nahi hai.',
+      for_gym:'Gym owners ke liye', gym_h:'Gym System',
+      gym_sub:'Fees, expiry aur attendance — sab sambhala hua. Owner sirf list dekhta hai; baaki kaam system karta hai.',
+      gym_mock_cap:'Aaj subah ki pending fees', pill_fees:'Fees pending', pill_expires:'2 din me khatm', pill_att:'Attendance ✓',
+      gf1:'<b>Membership expiry reminders</b> — membership khatm hone se pehle member ko yaad dilaya jata hai',
+      gf2:'<b>Har subah pending fees list</b> — kiski fees baaki hai, ek saaf list me dekho',
+      gf3:'<b>QR scan attendance</b> — member QR code scan karke sirf apna number dalta hai aur attendance lag jati hai',
+      gf4:'<b>Streaks, leaderboard aur goal approval</b> — members regular rehte hain aur healthy competition banta hai',
+      view_demo:'Demo Dekho',
+      for_furn:'Furniture manufacturers ke liye', furn_h:'Furniture Manufacturer System',
+      furn_sub:'Factory ka hisaab register se aapke phone par. Bills, orders, payments aur workers ka record — sab ek jagah.',
+      furn_mock_cap:'Aaj ka hisaab', furn_row1:'Bill photo se hisaab', pill_saved:'Save ho gaya ✓',
+      furn_row2:'Naya order — 12 steel almari', pill_rate:'Rate locked',
+      furn_row3:'Payment reminder', pill_awaiting:'Approval baaki',
+      ff1:'<b>Bill photo se hisaab</b> — bill ki photo lo aur entry system me record ho jati hai',
+      ff2:'<b>Order aur payment reminders</b> — reminder tabhi bheja jata hai jab owner approve kare',
+      ff3:'<b>Rate-locked quotations</b> — quoted rate locked rehta hai, baad me koi dispute nahi',
+      ff4:'<b>Worker accounts</b> — har worker ke din aur dene wali rakam ka saaf record',
+      ff5:'<b>Tender alerts</b> — aapke kaam se jude tenders hum dhundh kar aapko batate hain',
+      tender_note:'Bidding aapko hi karni hogi — hum sirf tender ke mauke dhundh kar batate hain, aur tender jeetne ki guarantee nahi hai.',
+      soon:'Jald Aa Raha Hai', next_h:'Aage Kya Hai',
+      next_sub:'Hum ab in businesses ke liye bhi systems bana rahe hain. Ready hote hi har system demo ke saath is catalogue me aayega.',
+      chip_cafe:'Café', chip_salon:'Salon', chip_coaching:'Coaching',
+      next_cta:'Aapka business inme se hai ya kuch aur? Humein DM karo — aapka system pehle banayenge.',
+      cta_h:'Demo ke liye DM karo',
+      cta_p:'Apne business ka naam bhejo, hum aapko pura demo samjhayenge.',
+      footer:'<b>NM Enterprises</b> · Rajpura, Punjab<br>GST Registered · MSME Registered',
+      disclaimer_h:'Disclaimer',
+      disc1:'Hum semi-automatic system service dete hain. Hum Chartered Accountant (CA) ya legal advisor nahi hain.',
+      disc2:'GST filing client ke apne CA ki zimmedari hai.',
+      disc3:'Tender hum dhundh ke batayenge; bidding client khud karega, aur jeetne ki guarantee nahi hai.',
+      disc4:'Demo me sirf example data hai.',
+      sticky:'Demo ke liye DM karo'
+    },
+    pa: {
+      _lang:'pa', _title:'NM Enterprises — ਸਾਡਾ ਕੰਮ',
+      place:'ਰਾਜਪੁਰਾ, ਪੰਜਾਬ',
+      tagline:'ਅਸੀਂ ਸਥਾਨਕ ਕਾਰੋਬਾਰਾਂ ਲਈ <strong>ਕਿਫਾਇਤੀ ਸੈਮੀ-ਆਟੋਮੈਟਿਕ ਸਿਸਟਮ</strong> ਬਣਾਉਂਦੇ ਹਾਂ — ਤਾਂ ਜੋ ਰੋਜ਼ਾਨਾ ਦੇ ਹਿਸਾਬ, ਰੀਮਾਈਂਡਰ ਅਤੇ ਫਾਲੋ-ਅੱਪ ਤੁਹਾਡੀ ਯਾਦ ’ਤੇ ਨਿਰਭਰ ਨਾ ਰਹਿਣ।',
+      gst:'GST ਰਜਿਸਟਰਡ', msme:'MSME ਰਜਿਸਟਰਡ',
+      work_h:'ਸਾਡਾ ਕੰਮ',
+      work_p:'ਸਾਡੇ ਬਣਾਏ ਸਿਸਟਮ ਦੇਖੋ। <b>ਡੈਮੋ ਦੇਖੋ</b> ’ਤੇ ਟੈਪ ਕਰਕੇ ਜਾਣੋ ਹਰ ਸਿਸਟਮ ਕੀ ਕਰਦਾ ਹੈ। ਕੀਮਤਾਂ ਉਸੇ ਡੈਮੋ ਵਿੱਚ ਦਿਖਾਈਆਂ ਜਾਣਗੀਆਂ — ਕੋਈ ਵੱਖਰਾ ਲਿੰਕ ਨਹੀਂ ਹੈ।',
+      for_gym:'ਜਿੰਮ ਮਾਲਕਾਂ ਲਈ', gym_h:'ਜਿੰਮ ਸਿਸਟਮ',
+      gym_sub:'ਫੀਸ, ਐਕਸਪਾਇਰੀ ਅਤੇ ਹਾਜ਼ਰੀ — ਸਭ ਸੰਭਾਲਿਆ ਹੋਇਆ। ਮਾਲਕ ਸਿਰਫ਼ ਲਿਸਟ ਦੇਖਦਾ ਹੈ; ਬਾਕੀ ਕੰਮ ਸਿਸਟਮ ਕਰਦਾ ਹੈ।',
+      gym_mock_cap:'ਅੱਜ ਸਵੇਰ ਦੀ ਬਕਾਇਆ ਫੀਸ', pill_fees:'ਫੀਸ ਬਕਾਇਆ', pill_expires:'2 ਦਿਨਾਂ ਵਿੱਚ ਖਤਮ', pill_att:'ਹਾਜ਼ਰੀ ✓',
+      gf1:'<b>ਮੈਂਬਰਸ਼ਿਪ ਐਕਸਪਾਇਰੀ ਰੀਮਾਈਂਡਰ</b> — ਮੈਂਬਰਸ਼ਿਪ ਖਤਮ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਮੈਂਬਰ ਨੂੰ ਯਾਦ ਕਰਾਇਆ ਜਾਂਦਾ ਹੈ',
+      gf2:'<b>ਹਰ ਸਵੇਰ ਬਕਾਇਆ ਫੀਸ ਦੀ ਲਿਸਟ</b> — ਕਿਸਦੀ ਫੀਸ ਬਾਕੀ ਹੈ, ਇੱਕ ਸਾਫ਼ ਲਿਸਟ ਵਿੱਚ ਦੇਖੋ',
+      gf3:'<b>QR ਸਕੈਨ ਹਾਜ਼ਰੀ</b> — ਮੈਂਬਰ QR ਕੋਡ ਸਕੈਨ ਕਰਕੇ ਸਿਰਫ਼ ਆਪਣਾ ਨੰਬਰ ਪਾਉਂਦਾ ਹੈ ਅਤੇ ਹਾਜ਼ਰੀ ਲੱਗ ਜਾਂਦੀ ਹੈ',
+      gf4:'<b>ਸਟ੍ਰੀਕ, ਲੀਡਰਬੋਰਡ ਅਤੇ ਗੋਲ ਅਪ੍ਰੂਵਲ</b> — ਮੈਂਬਰ ਨਿਯਮਿਤ ਰਹਿੰਦੇ ਹਨ ਅਤੇ ਸਿਹਤਮੰਦ ਮੁਕਾਬਲਾ ਬਣਦਾ ਹੈ',
+      view_demo:'ਡੈਮੋ ਦੇਖੋ',
+      for_furn:'ਫਰਨੀਚਰ ਨਿਰਮਾਤਾਵਾਂ ਲਈ', furn_h:'ਫਰਨੀਚਰ ਨਿਰਮਾਤਾ ਸਿਸਟਮ',
+      furn_sub:'ਫੈਕਟਰੀ ਦਾ ਹਿਸਾਬ ਰਜਿਸਟਰ ਤੋਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ’ਤੇ। ਬਿੱਲ, ਆਰਡਰ, ਪੇਮੈਂਟ ਅਤੇ ਮਜ਼ਦੂਰਾਂ ਦਾ ਰਿਕਾਰਡ — ਸਭ ਇੱਕ ਥਾਂ।',
+      furn_mock_cap:'ਅੱਜ ਦਾ ਹਿਸਾਬ', furn_row1:'ਬਿੱਲ ਦੀ ਫੋਟੋ ਤੋਂ ਹਿਸਾਬ', pill_saved:'ਸੇਵ ਹੋ ਗਿਆ ✓',
+      furn_row2:'ਨਵਾਂ ਆਰਡਰ — 12 ਸਟੀਲ ਅਲਮਾਰੀ', pill_rate:'ਰੇਟ ਲਾਕ',
+      furn_row3:'ਪੇਮੈਂਟ ਰੀਮਾਈਂਡਰ', pill_awaiting:'ਅਪ੍ਰੂਵਲ ਬਾਕੀ',
+      ff1:'<b>ਬਿੱਲ ਦੀ ਫੋਟੋ ਤੋਂ ਹਿਸਾਬ</b> — ਬਿੱਲ ਦੀ ਫੋਟੋ ਲਓ ਅਤੇ ਐਂਟਰੀ ਸਿਸਟਮ ਵਿੱਚ ਦਰਜ ਹੋ ਜਾਂਦੀ ਹੈ',
+      ff2:'<b>ਆਰਡਰ ਅਤੇ ਪੇਮੈਂਟ ਰੀਮਾਈਂਡਰ</b> — ਰੀਮਾਈਂਡਰ ਤਦ ਹੀ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ ਜਦੋਂ ਮਾਲਕ ਅਪ੍ਰੂਵ ਕਰੇ',
+      ff3:'<b>ਰੇਟ-ਲਾਕ ਕੋਟੇਸ਼ਨ</b> — ਕੋਟ ਕੀਤਾ ਰੇਟ ਲਾਕ ਰਹਿੰਦਾ ਹੈ, ਬਾਅਦ ਵਿੱਚ ਕੋਈ ਵਿਵਾਦ ਨਹੀਂ',
+      ff4:'<b>ਮਜ਼ਦੂਰਾਂ ਦਾ ਹਿਸਾਬ</b> — ਹਰ ਮਜ਼ਦੂਰ ਦੇ ਦਿਨ ਅਤੇ ਦੇਣ ਵਾਲੀ ਰਕਮ ਦਾ ਸਾਫ਼ ਰਿਕਾਰਡ',
+      ff5:'<b>ਟੈਂਡਰ ਅਲਰਟ</b> — ਤੁਹਾਡੇ ਕੰਮ ਨਾਲ ਜੁੜੇ ਟੈਂਡਰ ਅਸੀਂ ਲੱਭ ਕੇ ਤੁਹਾਨੂੰ ਦੱਸਦੇ ਹਾਂ',
+      tender_note:'ਬੋਲੀ ਤੁਹਾਨੂੰ ਹੀ ਲਗਾਉਣੀ ਪਵੇਗੀ — ਅਸੀਂ ਸਿਰਫ਼ ਟੈਂਡਰ ਦੇ ਮੌਕੇ ਲੱਭ ਕੇ ਦੱਸਦੇ ਹਾਂ, ਅਤੇ ਟੈਂਡਰ ਜਿੱਤਣ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਹੈ।',
+      soon:'ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ', next_h:'ਅੱਗੇ ਕੀ ਹੈ',
+      next_sub:'ਅਸੀਂ ਹੁਣ ਇਨ੍ਹਾਂ ਕਾਰੋਬਾਰਾਂ ਲਈ ਵੀ ਸਿਸਟਮ ਬਣਾ ਰਹੇ ਹਾਂ। ਤਿਆਰ ਹੁੰਦੇ ਹੀ ਹਰ ਸਿਸਟਮ ਡੈਮੋ ਸਮੇਤ ਇਸ ਕੈਟਾਲਾਗ ਵਿੱਚ ਆਵੇਗਾ।',
+      chip_cafe:'ਕੈਫੇ', chip_salon:'ਸੈਲੂਨ', chip_coaching:'ਕੋਚਿੰਗ',
+      next_cta:'ਤੁਹਾਡਾ ਕਾਰੋਬਾਰ ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਹੈ ਜਾਂ ਕੁਝ ਹੋਰ? ਸਾਨੂੰ DM ਕਰੋ — ਤੁਹਾਡਾ ਸਿਸਟਮ ਪਹਿਲਾਂ ਬਣਾਵਾਂਗੇ।',
+      cta_h:'ਡੈਮੋ ਲਈ DM ਕਰੋ',
+      cta_p:'ਆਪਣੇ ਕਾਰੋਬਾਰ ਦਾ ਨਾਂ ਭੇਜੋ, ਅਸੀਂ ਤੁਹਾਨੂੰ ਪੂਰਾ ਡੈਮੋ ਸਮਝਾਵਾਂਗੇ।',
+      footer:'<b>NM Enterprises</b> · ਰਾਜਪੁਰਾ, ਪੰਜਾਬ<br>GST ਰਜਿਸਟਰਡ · MSME ਰਜਿਸਟਰਡ',
+      disclaimer_h:'ਅਸਵੀਕਰਣ (Disclaimer)',
+      disc1:'ਅਸੀਂ ਸੈਮੀ-ਆਟੋਮੈਟਿਕ ਸਿਸਟਮ ਸੇਵਾ ਦਿੰਦੇ ਹਾਂ। ਅਸੀਂ ਚਾਰਟਰਡ ਅਕਾਊਂਟੈਂਟ (CA) ਜਾਂ ਕਾਨੂੰਨੀ ਸਲਾਹਕਾਰ ਨਹੀਂ ਹਾਂ।',
+      disc2:'GST ਫਾਈਲਿੰਗ ਕਲਾਇੰਟ ਦੇ ਆਪਣੇ CA ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਹੈ।',
+      disc3:'ਟੈਂਡਰ ਅਸੀਂ ਲੱਭ ਕੇ ਦੱਸਾਂਗੇ; ਬੋਲੀ ਕਲਾਇੰਟ ਖੁਦ ਲਗਾਵੇਗਾ, ਅਤੇ ਜਿੱਤਣ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਹੈ।',
+      disc4:'ਡੈਮੋ ਵਿੱਚ ਸਿਰਫ਼ ਉਦਾਹਰਨ ਡੇਟਾ ਹੈ।',
+      sticky:'ਡੈਮੋ ਲਈ DM ਕਰੋ'
+    }
+  };
+
+  function setLang(code){
+    var dict = I18N[code] || I18N.en;
+    document.documentElement.lang = dict._lang;
+    document.title = dict._title;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var v = dict[el.getAttribute('data-i18n')];
+      if (v != null) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var v = dict[el.getAttribute('data-i18n-html')];
+      if (v != null) el.innerHTML = v;
+    });
+    document.querySelectorAll('.lang-bar button').forEach(function(btn){
+      var on = btn.getAttribute('data-lang') === code;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  document.querySelectorAll('.lang-bar button').forEach(function(btn){
+    btn.addEventListener('click', function(){ setLang(btn.getAttribute('data-lang')); });
+  });
+})();
+</script>
+</body>
+</html>
